@@ -162,7 +162,3 @@ flutter:
   #
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/custom-fonts/#from-packages
-dependency_overrides:
-  flutter_inappwebview: ^6.1.5
-  flutter_inappwebview_android: ^6.1.5
-  flutter_inappwebview_platform_interface: ^6.1.5
