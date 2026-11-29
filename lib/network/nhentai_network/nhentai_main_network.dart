@@ -239,7 +239,7 @@ class NhentaiNetwork {
 
       var document = parse(res.data);
 
-      // 安全获取 id，避免 h3#gallery_id 不存在时崩溃
+      // 安全获取 id
       if (id == "") {
         final idEl = document.querySelector("h3#gallery_id");
         id = idEl?.text.nums ?? id;
@@ -250,10 +250,16 @@ class NhentaiNetwork {
               .querySelector("div#cover > a > img")
               ?.attributes["src"] ??
           "";
+      if (cover.isEmpty) {
+        throw Exception("无法解析封面，nhentai 网页结构可能已改变");
+      }
 
       // 安全获取标题
       final titleEl = document.querySelector("h1.title");
       var title = titleEl != null ? combineSpans(titleEl) : "";
+      if (title.isEmpty) {
+        throw Exception("无法解析标题，nhentai 网页结构可能已改变");
+      }
 
       var subTitle = combineSpans(document.querySelector("h2.title"));
 
@@ -291,6 +297,9 @@ class NhentaiNetwork {
         if (src != null) {
           thumbnails.add(src);
         }
+      }
+      if (thumbnails.isEmpty) {
+        throw Exception("无法解析图片列表，nhentai 网页结构可能已改变");
       }
 
       var recommendations = <NhentaiComicBrief>[];
@@ -351,8 +360,7 @@ class NhentaiNetwork {
     }
     try {
       var document = parse(res.data);
-      var scripts = document
-          .querySelectorAll("script");
+      var scripts = document.querySelectorAll("script");
 
       var script = scripts
           .firstWhere((element) => element.text.contains("media_id"))
