@@ -28,9 +28,17 @@ jobs:
 
       - name: Install dependencies
         run: flutter pub get
+        
+      - name: 自动生成签名文件
+        run:  |
+              keytool -genkey -v -keystore android/app/upload-keystore.jks -keyalg RSA -keysize 2048 -validity 10000 -alias upload -storepass 123456 -keypass 123456 -dname "CN=Android Debug,O=Android,C=US"
+              echo "storePassword=123456" > android/key.properties
+              echo "keyPassword=123456" >> android/key.properties
+              echo "keyAlias=upload" >> android/key.properties
+              echo "storeFile=upload-keystore.jks" >> android/key.properties
 
       - name: Build APK
-        run: flutter build apk --debug
+        run: flutter build apk --release
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
