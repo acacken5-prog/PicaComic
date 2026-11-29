@@ -251,7 +251,7 @@ class NhentaiNetwork {
               ?.attributes["src"] ??
           "";
 
-      // 安全获取标题
+      // 安全获取标
       final titleEl = document.querySelector("h1.title");
       var title = titleEl != null ? combineSpans(titleEl) : "";
 
